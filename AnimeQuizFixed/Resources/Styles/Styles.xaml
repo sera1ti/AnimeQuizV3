@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ─── Answer Card ─── -->
+    <Style x:Key="AnswerCard" TargetType="Border">
+        <Setter Property="StrokeShape"     Value="RoundRectangle 16"/>
+        <Setter Property="Stroke"          Value="{StaticResource ColorBorder}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource ColorSurface}"/>
+        <Setter Property="Padding"         Value="16,14"/>
+    </Style>
+
+    <!-- ─── Section Card ─── -->
+    <Style x:Key="SectionCard" TargetType="Border">
+        <Setter Property="StrokeShape"     Value="RoundRectangle 20"/>
+        <Setter Property="Stroke"          Value="{StaticResource ColorBorderAccent}"/>
+        <Setter Property="StrokeThickness" Value="1.5"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource ColorSurface}"/>
+        <Setter Property="Padding"         Value="22,20"/>
+    </Style>
+
+    <!-- ─── Heading Label ─── -->
+    <Style x:Key="HeadingLabel" TargetType="Label">
+        <Setter Property="FontSize"       Value="22"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor"      Value="{StaticResource ColorText}"/>
+    </Style>
+
+    <!-- ─── Body Label ─── -->
+    <Style x:Key="BodyLabel" TargetType="Label">
+        <Setter Property="FontSize"   Value="15"/>
+        <Setter Property="TextColor"  Value="{StaticResource ColorTextMuted}"/>
+        <Setter Property="LineHeight" Value="1.5"/>
+    </Style>
+
+    <!-- ─── Trait Chip ─── -->
+    <Style x:Key="TraitChip" TargetType="Border">
+        <Setter Property="StrokeShape"     Value="RoundRectangle 20"/>
+        <Setter Property="Stroke"          Value="{StaticResource ColorBorder}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource ColorSurface3}"/>
+        <Setter Property="Padding"         Value="14,6"/>
+        <Setter Property="Margin"          Value="4"/>
+    </Style>
+
+    <!-- ─── Ghost Button ─── -->
+    <Style x:Key="GhostButton" TargetType="Border">
+        <Setter Property="StrokeShape"     Value="RoundRectangle 30"/>
+        <Setter Property="Stroke"          Value="{StaticResource ColorBorderAccent}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource ColorSurface}"/>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.userosscache
+
+# Релизная подпись Android — не коммитить
+AnimeQuizMAUI.Signing.props
+*.jks
+*.keystore

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ═══ Anime Dark Palette ═══ -->
+
+    <!-- Backgrounds — deep space purple-black -->
+    <Color x:Key="ColorBg">#0A0812</Color>
+    <Color x:Key="ColorSurface">#13102A</Color>
+    <Color x:Key="ColorSurface2">#1A1535</Color>
+    <Color x:Key="ColorSurface3">#1E1640</Color>
+
+    <!-- Borders -->
+    <Color x:Key="ColorBorder">#33286A</Color>
+    <Color x:Key="ColorBorderAccent">#44306E</Color>
+    <Color x:Key="ColorBorderGlow">#C084FC</Color>
+
+    <!-- Text -->
+    <Color x:Key="ColorText">#F0EEFF</Color>
+    <Color x:Key="ColorTextMuted">#A09CC0</Color>
+    <Color x:Key="ColorTextFaint">#5A5580</Color>
+    <Color x:Key="ColorTextVeryFaint">#3A3560</Color>
+
+    <!-- Accents — violet / pink / indigo trinity -->
+    <Color x:Key="ColorViolet">#C084FC</Color>
+    <Color x:Key="ColorPink">#F472B6</Color>
+    <Color x:Key="ColorIndigo">#818CF8</Color>
+
+    <!-- Semantic aliases -->
+    <Color x:Key="Primary">#C084FC</Color>
+    <Color x:Key="PrimaryDark">#0A0812</Color>
+
+</ResourceDictionary>

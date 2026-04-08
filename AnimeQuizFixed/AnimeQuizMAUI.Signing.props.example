@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Релизная подпись Android (RuStore, Google Play и т.д.)
+
+  1) Создай keystore (один раз), подставь свои пути и alias:
+     keytool -genkeypair -v -keystore D:\keys\animequiz-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias animequiz
+
+  2) Скопируй этот файл как AnimeQuizMAUI.Signing.props (рядом с .csproj).
+
+  3) Задай переменные окружения перед dotnet publish (пароли не хранить в файле):
+     ANDROID_KEYSTORE_PASSWORD
+     ANDROID_KEY_PASSWORD   (часто тот же, что и keystore)
+
+     PowerShell:
+       $env:ANDROID_KEYSTORE_PASSWORD = "..."
+       $env:ANDROID_KEY_PASSWORD = "..."
+
+  4) Сборка:
+     dotnet publish -f net9.0-android -c Release
+
+  PEPK для RuStore: java -jar pepk.jar ... с ТЕМ ЖЕ .jks
+  PEM: keytool -export -rfc -keystore путь.jks -alias animequiz -file upload_certificate.pem
+-->
+<Project>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>D:\keys\animequiz-release.jks</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>animequiz</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass>$(ANDROID_KEYSTORE_PASSWORD)</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>$(ANDROID_KEY_PASSWORD)</AndroidSigningKeyPass>
+  </PropertyGroup>
+</Project>
