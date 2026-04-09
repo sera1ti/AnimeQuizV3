@@ -7,14 +7,16 @@ public partial class QuizPage : ContentPage
 {
     private readonly QuizViewModel _vm;
     private readonly CharacterImageCacheService _imageCacheService;
+    private readonly IAdsService _adsService;
     private Border[] _buttons = Array.Empty<Border>();
     private Label[]  _labels  = Array.Empty<Label>();
 
-    public QuizPage(QuizViewModel vm, CharacterImageCacheService imageCacheService)
+    public QuizPage(QuizViewModel vm, CharacterImageCacheService imageCacheService, IAdsService adsService)
     {
         InitializeComponent();
         _vm = vm;
         _imageCacheService = imageCacheService;
+        _adsService = adsService;
 
         _buttons = new[] { Btn0, Btn1, Btn2, Btn3 };
         _labels  = new[] { Txt0, Txt1, Txt2, Txt3 };
@@ -22,7 +24,10 @@ public partial class QuizPage : ContentPage
         // When quiz finishes — navigate to result
         vm.OnQuizFinished = async () =>
             await MainThread.InvokeOnMainThreadAsync(async () =>
-                await Navigation.PushAsync(new ResultPage(vm, _imageCacheService)));
+            {
+                _ = await _adsService.ShowRewardedAsync();
+                await Navigation.PushAsync(new ResultPage(vm, _imageCacheService));
+            });
 
         // Track SizeChanged on the named BoxView
         ProgressTrack.SizeChanged += (_, _) => UpdateProgressBar();
@@ -41,6 +46,8 @@ public partial class QuizPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        _adsService.ShowBanner();
+        _ = _adsService.PreloadRewardedAsync();
         RenderQuestion();
         UpdateProgressBar();
         _ = AnimateCardInAsync();
@@ -50,6 +57,7 @@ public partial class QuizPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+        _adsService.HideBanner();
         _vm.OnQuizFinished = null;
     }
 

@@ -106,4 +106,5 @@ public partial class ResultPage : ContentPage
         await HomeButton.ScaleTo(1.00, 80);
         await Navigation.PopToRootAsync();
     }
+
 }
