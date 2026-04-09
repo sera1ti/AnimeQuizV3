@@ -9,16 +9,19 @@ public partial class SplashPage : ContentPage
     private readonly QuizViewModel _vm;
     private readonly TestHistoryService _historyService;
     private readonly CharacterImageCacheService _imageCacheService;
+    private readonly IAdsService _adsService;
 
     public SplashPage(
         QuizViewModel vm,
         TestHistoryService historyService,
-        CharacterImageCacheService imageCacheService)
+        CharacterImageCacheService imageCacheService,
+        IAdsService adsService)
     {
         InitializeComponent();
         _vm = vm;
         _historyService = historyService;
         _imageCacheService = imageCacheService;
+        _adsService = adsService;
         NavigationPage.SetHasNavigationBar(this, false);
     }
 
@@ -29,7 +32,7 @@ public partial class SplashPage : ContentPage
 
         _vm.StartQuiz();
 
-        var quizPage = new QuizPage(_vm, _imageCacheService);
+        var quizPage = new QuizPage(_vm, _imageCacheService, _adsService);
         NavigationPage.SetHasNavigationBar(quizPage, false);
         await Navigation.PushAsync(quizPage);
     }

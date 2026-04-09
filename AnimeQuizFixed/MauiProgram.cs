@@ -20,6 +20,7 @@ public static class MauiProgram
         // Services
         builder.Services.AddSingleton<TestHistoryService>();
         builder.Services.AddSingleton<CharacterImageCacheService>();
+        builder.Services.AddSingleton<IAdsService, AdsService>();
         // ViewModel
         builder.Services.AddSingleton<QuizViewModel>();
         // Pages
